@@ -1,0 +1,145 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Page setup */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff7ef; /* light orange */
+  color: #000;
+}
+
+/* Header */
+.site-header {
+  padding: 18px 12px;
+}
+
+.site-header h1 {
+  margin: 0;
+  color: orange; /* main theme color */
+}
+
+/* Section wrapper */
+.form-section {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 12px;
+}
+
+.lead {
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* Card-style fieldsets */
+.card {
+  background-color: #ffffff;
+  border: 1px solid orange;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+/* Flexbox two-column layout */
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* Form group */
+.form-group {
+  flex: 1 1 calc(50% - 18px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Full-width items */
+.full {
+  width: 100%;
+}
+
+/* Labels */
+label {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* Inputs, selects, textareas */
+input,
+textarea,
+select {
+  padding: 10px 12px;
+  border: 1px solid orange;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+}
+
+/* Focus states — simple */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: orange;
+}
+
+/* Readonly & disabled fields */
+input[readonly],
+input:disabled {
+  background-color: #f0f0f0;
+  border-color: #cccccc;
+  color: #555;
+}
+
+/* Radio groups */
+.radios {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Button area */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Primary (orange) */
+.primary {
+  background-color: orange;
+  color: white;
+}
+
+/* Secondary (light gray) */
+.secondary {
+  background-color: #6b7280;
+  color: white;
+}
+
+/* Responsive: stack fields */
+@media (max-width: 900px) {
+  .form-group {
+    flex-basis: 100%;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Karbu — Procurement Entry</title>
+
+    <!-- Google Font (assignment) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS assignment -->
+    <link rel="stylesheet" href="css/procurement.css" />
+
+    <style>
+      /* Internal CSS example:  */
+      .form-section h2 {
+        letter-spacing: 0.2px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Inline CSS example -->
+    <header
+      class="site-header"
+      style="background: linear-gradient(90deg, #ecfdf5, #f0fdf4)"
+    >
+      <div class="wrap">
+        <h1>Karbu Business Management — Procurement</h1>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-section" aria-labelledby="procurement-heading">
+        <h2 id="procurement-heading">Procurement Entry Form</h2>
+        <p class="lead">
+          Use this form to record stock purchases. Fields with * are mandatory.
+        </p>
+
+        <!-- Semantic form with fieldset/legend grouping -->
+        <form class="form-container" action="#" method="post" novalidate>
+          <!-- Supplier Information -->
+          <fieldset class="card">
+            <legend>Supplier Information</legend>
+
+            <div class="form-group">
+              <label for="supplierName"
+                >Supplier Name <span class="required">*</span></label
+              >
+              <input
+                id="supplierName"
+                name="supplierName"
+                type="text"
+                placeholder="MUKWANO Ltd"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="supplierContact"
+                >Supplier Contact <span class="required">*</span></label
+              >
+              <input
+                id="supplierContact"
+                name="supplierContact"
+                type="tel"
+                placeholder="+256 700 000000"
+                pattern="^\+?\d[\d\s-]{6,}$"
+                required
+                aria-required="true"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Purchase Details -->
+          <fieldset class="card">
+            <legend>Purchase Details</legend>
+
+            <div class="form-group">
+              <label for="purchaseDate"
+                >Purchase Date <span class="required">*</span></label
+              >
+              <input
+                id="purchaseDate"
+                name="purchaseDate"
+                type="date"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="invoiceNumber"
+                >Invoice Number <span class="required">*</span></label
+              >
+              <input
+                id="invoiceNumber"
+                name="invoiceNumber"
+                type="text"
+                placeholder="INV-2025-001"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <!-- Product Information -->
+          <fieldset class="card full">
+            <legend>Product Information</legend>
+
+            <div class="form-group">
+              <label for="productName"
+                >Product Name <span class="required">*</span></label
+              >
+              <input
+                id="productName"
+                name="productName"
+                type="text"
+                placeholder="Tomatoes"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory"
+                >Product Category <span class="required">*</span></label
+              >
+              <select id="productCategory" name="productCategory" required>
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity"
+                >Quantity <span class="required">*</span></label
+              >
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="unitPrice"
+                >Unit Price (UGX) <span class="required">*</span></label
+              >
+              <input
+                id="unitPrice"
+                name="unitPrice"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="totalAmount">Total Amount (UGX)</label>
+              <!-- readonly/disabled  -->
+              <input
+                id="totalAmount"
+                name="totalAmount"
+                type="number"
+                step="0.01"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+          </fieldset>
+
+          <!-- Payment & Delivery -->
+          <fieldset class="card full">
+            <legend>Payment & Delivery</legend>
+
+            <div class="form-row">
+              <label class="row-label"
+                >Payment Method <span class="required">*</span></label
+              >
+              <div class="radios" role="radiogroup" aria-label="Payment Method">
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Cash"
+                    required
+                  />
+                  Cash</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Mobile Money"
+                  />
+                  Mobile Money</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Bank Transfer"
+                  />
+                  Bank Transfer</label
+                >
+                <label
+                  ><input type="radio" name="paymentMethod" value="Credit" />
+                  Credit</label
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="row-label"
+                >Payment Status <span class="required">*</span></label
+              >
+              <div class="radios" role="radiogroup" aria-label="Payment Status">
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentStatus"
+                    value="Paid"
+                    required
+                  />
+                  Paid</label
+                >
+                <label
+                  ><input type="radio" name="paymentStatus" value="Pending" />
+                  Pending</label
+                >
+                <label
+                  ><input type="radio" name="paymentStatus" value="Partial" />
+                  Partial</label
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryDate">Delivery Date</label>
+              <input id="deliveryDate" name="deliveryDate" type="date" />
+            </div>
+          </fieldset>
+
+          <!-- Notes & Receipt -->
+          <fieldset class="card full">
+            <legend>Notes & Receipt</legend>
+
+            <div class="form-group full">
+              <label for="notes">Notes / Description</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Add relevant notes..."
+              ></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="receiptUpload">Receipt Upload (images only)</label>
+              <input
+                id="receiptUpload"
+                name="receiptUpload"
+                type="file"
+                accept="image/*"
+                aria-label="Upload receipt image"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Action buttons (flexbox with space-between) -->
+          <div class="form-actions">
+            <button type="reset" class="secondary">Reset</button>
+            <button type="submit" class="primary">Submit Procurement</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        © <time datetime="2025">2025</time> Karbu Business Management
+      </div>
+    </footer>
+  </body>
+</html>

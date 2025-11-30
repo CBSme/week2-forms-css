@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Karbu — Sales Entry</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/sales.css" />
+
+    <!-- Internal CSS small demo -->
+    <style>
+       /* Internal CSS:  */
+      .form-section h2 {
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="site-header"
+      style="background: linear-gradient(90deg, #fff7ed, #fff5e6)"
+    >
+      <div class="wrap"><h1>Karbu Business Management — Sales</h1></div>
+    </header>
+
+    <main>
+      <section class="form-section" aria-labelledby="sales-heading">
+        <h2 id="sales-heading">Sales Entry Form</h2>
+        <p class="lead">
+          Record customer sales. Calculated fields are readonly (server-side or
+          optional JS).
+        </p>
+
+        <form class="form-container" action="#" method="post" novalidate>
+          <!-- Sale meta -->
+          <fieldset class="card">
+            <legend>Sale Information</legend>
+
+            <div class="form-group">
+              <label for="saleId">Sale ID / Receipt Number</label>
+              <input
+                id="saleId"
+                name="saleId"
+                type="text"
+                value="SALE-2025-0001"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="saleDateTime"
+                >Sale Date & Time <span class="required">*</span></label
+              >
+              <input
+                id="saleDateTime"
+                name="saleDateTime"
+                type="datetime-local"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <!-- Customer Info -->
+          <fieldset class="card full">
+            <legend>Customer Information</legend>
+
+            <div class="form-group">
+              <label for="customerName">Customer Name</label>
+              <input
+                id="customerName"
+                name="customerName"
+                type="text"
+                placeholder="Optional"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Customer Phone</label>
+              <input
+                id="customerPhone"
+                name="customerPhone"
+                type="tel"
+                placeholder="+256 700 000000"
+                pattern="^\+?\d[\d\s-]{6,}$"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">Customer Email</label>
+              <input
+                id="customerEmail"
+                name="customerEmail"
+                type="email"
+                placeholder="customer@example.com"
+              />
+            </div>
+
+            <div class="form-group full">
+              <label>Customer Type</label>
+              <div class="radios" role="radiogroup" aria-label="Customer Type">
+                <label
+                  ><input
+                    type="radio"
+                    name="customerType"
+                    value="Walk-in"
+                    checked
+                  />
+                  Walk-in</label
+                >
+                <label
+                  ><input type="radio" name="customerType" value="Regular" />
+                  Regular</label
+                >
+                <label
+                  ><input type="radio" name="customerType" value="Credit" />
+                  Credit Customer</label
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Product / Pricing -->
+          <fieldset class="card full">
+            <legend>Product / Pricing</legend>
+
+            <div class="form-group">
+              <label for="itemName"
+                >Product / Item Name <span class="required">*</span></label
+              >
+              <input id="itemName" name="itemName" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="itemCategory"
+                >Product Category <span class="required">*</span></label
+              >
+              <select id="itemCategory" name="itemCategory" required>
+                <option value="">Choose category</option>
+                <option>Electronics</option>
+                <option>Furniture</option>
+                <option>Stationery</option>
+                <option>Groceries</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantitySold"
+                >Quantity Sold <span class="required">*</span></label
+              >
+              <input
+                id="quantitySold"
+                name="quantitySold"
+                type="number"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="unitPriceSale"
+                >Unit Price (UGX) <span class="required">*</span></label
+              >
+              <input
+                id="unitPriceSale"
+                name="unitPriceSale"
+                type="number"
+                step="0.01"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="discount">Discount Percentage (%)</label>
+              <input
+                id="discount"
+                name="discount"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subtotal">Subtotal (UGX)</label>
+              <input
+                id="subtotal"
+                name="subtotal"
+                type="number"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tax">Tax / VAT (UGX)</label>
+              <input
+                id="tax"
+                name="tax"
+                type="number"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="totalSale">Total Amount (UGX)</label>
+              <input
+                id="totalSale"
+                name="totalSale"
+                type="number"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+          </fieldset>
+
+          <!-- Payment Info -->
+          <fieldset class="card full">
+            <legend>Payment Information</legend>
+
+            <div class="form-group full">
+              <label>Payment Method</label>
+              <div class="radios" role="radiogroup" aria-label="Payment Method">
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Cash"
+                    required
+                  />
+                  Cash</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Mobile Money"
+                  />
+                  Mobile Money</label
+                >
+                <label
+                  ><input type="radio" name="paymentMethod" value="Card" />
+                  Card</label
+                >
+                <label
+                  ><input type="radio" name="paymentMethod" value="Credit" />
+                  Credit</label
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="amountPaid">Amount Paid (UGX)</label>
+              <input
+                id="amountPaid"
+                name="amountPaid"
+                type="number"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="changeBalance">Change / Balance (UGX)</label>
+              <input
+                id="changeBalance"
+                name="changeBalance"
+                type="number"
+                readonly
+                aria-readonly="true"
+                disabled
+              />
+            </div>
+
+            <div class="form-group full">
+              <label for="salesPerson">Sales Person</label>
+              <input
+                id="salesPerson"
+                name="salesPerson"
+                type="text"
+                placeholder="Enter salesperson name"
+              />
+            </div>
+
+            <div class="form-group full">
+              <label for="additionalNotes">Additional Notes</label>
+              <textarea
+                id="additionalNotes"
+                name="additionalNotes"
+                rows="3"
+                placeholder="Optional"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Actions -->
+          <div class="form-actions full">
+            <button type="reset" class="secondary">Clear Form</button>
+            <button type="submit" class="primary">Submit Sale</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        © <time datetime="2025">2025</time> Karbu Business Management
+      </div>
+    </footer>
+  </body>
+</html>
